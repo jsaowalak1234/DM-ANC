@@ -2,8 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top">
-<title>Gestational Diabetes Dashboard</title>
-<style>
+<title>เบาหวานขณะตั้งครรภ์ · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><style>
 :root{--navy:#12263a;--blue:#245b8f;--teal:#0b8f87;--paper:#f4f7fb;--ink:#1d2d3d;--muted:#66788a;--line:#e2e9f0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Leelawadee UI","Tahoma",sans-serif}
 button,input,select{font:inherit}.top{background:linear-gradient(115deg,#10283f,#1d4f74);color:white;padding:22px max(22px,calc((100vw - 1280px)/2));display:flex;justify-content:space-between;align-items:center}.top h1{font-size:20px;margin:0 0 4px}.top p{font-size:13px;color:#cbddea;margin:0}.wrap{max-width:1280px;margin:24px auto;padding:0 22px 40px}
@@ -13,16 +15,70 @@ button,input,select{font:inherit}.top{background:linear-gradient(115deg,#10283f,
 .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.card{padding:18px;min-width:0}.card h3{font-size:14px;margin:0 0 4px}.sub{font-size:11px;color:var(--muted);margin:0 0 10px}.chart{width:100%;height:auto;display:block}.chart-note{font-size:12px;line-height:1.6;background:#f2f7fa;border-left:3px solid var(--teal);padding:9px 11px;margin-top:7px;color:#526779}
 .filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.filters label{font-size:11px;color:var(--muted)}.filters select,.filters input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:white}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}.data{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.data th{background:#edf3f8;color:#284761;text-align:left;padding:10px}.data td{padding:9px 10px;border-top:1px solid #edf1f5}.empty{padding:50px 20px;text-align:center;border:1px dashed #cbd7e2;border-radius:15px;background:white;color:var(--muted)}.empty b{display:block;color:var(--navy);margin:7px}.foot{text-align:center;color:#8796a4;font-size:11px;margin:25px 0}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.top{padding:18px}.wrap{padding:0 12px 30px}.panel{align-items:flex-start;flex-direction:column}.auth{flex-direction:column;align-items:stretch}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+/* Pantone 2026 inspired public dashboard */
+:root{--ink:#172f42;--muted:#718494;--paper:#f4f3ef;--cloud:#f8f7f3;--teal:#16a99d;--blue:#438ee8;--coral:#f27e75;--violet:#8176dc;--sun:#edb74e;--line:#e3e8ea}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 8% 9%,rgba(91,197,190,.11),transparent 26%),radial-gradient(ellipse at 93% 25%,rgba(113,143,226,.10),transparent 24%),var(--paper);color:var(--ink);font-family:'IBM Plex Sans Thai','DM Sans',system-ui,sans-serif}
+.top{min-height:275px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:34px clamp(22px,7vw,112px);background:linear-gradient(115deg,#152f43 0%,#214c68 57%,#147e7c 100%);border-radius:0 0 32px 32px;box-shadow:0 18px 45px rgba(24,55,76,.16)}
+.top:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:14%;top:-280px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 82px rgba(255,255,255,.025)}
+.top:after{content:"";position:absolute;z-index:-1;width:500px;height:300px;right:-100px;bottom:-220px;background:rgba(83,204,192,.17);filter:blur(70px);border-radius:50%}
+.hero-copy{position:relative;z-index:2;max-width:650px}.eyebrow{color:#a9e9df;font:700 10px 'DM Sans',sans-serif;letter-spacing:.2em;margin-bottom:13px}
+.top h1{margin:0;color:#fff;font-size:clamp(30px,4vw,49px);font-weight:700;letter-spacing:-.035em;line-height:1.18}.top p{margin:11px 0 18px;color:rgba(241,249,249,.78);font-size:clamp(13px,1.4vw,16px)}
+.hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:rgba(241,249,249,.67);font-size:11px}.live-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.10);color:#f7fffd;font-size:10px;font-weight:650;backdrop-filter:blur(8px)}.live-pill i{width:7px;height:7px;border-radius:50%;background:#f6c65e;box-shadow:0 0 0 4px rgba(246,198,94,.15)}.live-pill.good i{background:#6be0b9;box-shadow:0 0 0 4px rgba(107,224,185,.17)}.live-pill.error i{background:#ff887c;box-shadow:0 0 0 4px rgba(255,136,124,.17)}
+.hero-visual{position:absolute;right:clamp(180px,22vw,340px);top:50%;transform:translateY(-50%);width:260px;opacity:.95}.hero-visual svg{display:block;width:100%;filter:drop-shadow(0 14px 24px rgba(7,30,45,.17))}.visual-label{position:absolute;right:0;bottom:24px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:10px 'DM Sans',sans-serif;letter-spacing:.12em;backdrop-filter:blur(8px)}.visual-label b{margin-left:5px;color:#f7d37a}
+.admin-open{position:relative;z-index:2;align-self:flex-start;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(255,255,255,.22);border-radius:13px;background:rgba(255,255,255,.10);color:#fff;font:600 12px 'IBM Plex Sans Thai',sans-serif;cursor:pointer;backdrop-filter:blur(9px);transition:.2s}.admin-open:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}.admin-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.15)}
+.wrap{width:min(1320px,100%);max-width:1320px;margin:32px auto 58px;padding:0 clamp(14px,3.2vw,42px)}
+.panel.admin-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 28px;padding:23px 25px;border:1px solid #e2e8e8;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 12px 34px rgba(28,55,71,.07)}.admin-copy{flex:1;min-width:0}.admin-kicker{font:800 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#15978c}.admin-copy h2{margin:3px 0;font-size:18px;color:var(--ink)}.admin-copy p{margin:0 0 10px;color:var(--muted);font-size:12px}.admin-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.auth{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.auth label{display:grid;gap:5px;color:#627a89;font-size:10px}.auth input{width:190px;padding:10px 12px;border:1px solid #dce5e8;border-radius:10px;background:#fbfcfc;color:var(--ink);font:inherit;font-size:12px}.auth input:focus{outline:3px solid rgba(22,169,157,.16);border-color:#72c8bd}
+.btn{min-height:41px;padding:9px 15px;border:0;border-radius:11px;font:650 12px 'IBM Plex Sans Thai',sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}.btn.primary{background:linear-gradient(115deg,#16a99d,#43c2ad);color:white;box-shadow:0 7px 18px rgba(22,169,157,.23)}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,169,157,.3)}.btn.secondary{background:#edf3f5;color:#33556b}.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:7px;color:#708494;font-size:11px}.status.error{color:#ce5f58}.status.good{color:#138a75}.status.busy{color:#438ee8}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:29px 2px 13px}.heading h2{font-size:18px;font-weight:700;color:#1c3d52;letter-spacing:-.02em}.heading span{font-size:11px;color:#778b99}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.kpi{position:relative;isolation:isolate;overflow:hidden;min-height:126px;padding:17px 16px;border:1px solid rgba(220,229,232,.9);border-radius:18px;background:linear-gradient(150deg,#fff 34%,#fcfbf8);box-shadow:0 8px 25px rgba(27,55,72,.052);transition:transform .2s,box-shadow .2s}.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(27,55,72,.10)}.kpi:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:4px;background:var(--teal)}.kpi:after{content:"";position:absolute;z-index:-1;width:78px;height:78px;right:-39px;top:-42px;border-radius:50%;background:rgba(22,169,157,.09)}.kpi:nth-child(2):before{background:var(--blue)}.kpi:nth-child(2):after{background:rgba(67,142,232,.10)}.kpi:nth-child(3):before{background:var(--coral)}.kpi:nth-child(3):after{background:rgba(242,126,117,.10)}.kpi:nth-child(4):before{background:var(--violet)}.kpi:nth-child(4):after{background:rgba(129,118,220,.11)}.kpi:nth-child(5):before{background:var(--sun)}.kpi:nth-child(5):after{background:rgba(237,183,78,.13)}.kpi:nth-child(6):before{background:#53b7d1}.kpi small{display:block;min-height:32px;color:#6b8090;font-size:10px;font-weight:600;line-height:1.5}.kpi b{display:block;margin-top:7px;color:#19394e;font:700 clamp(20px,2vw,27px) 'DM Sans','IBM Plex Sans Thai',sans-serif;letter-spacing:-.04em}.kpi em{display:block;margin-top:3px;color:#82929b;font-size:10px;font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{min-width:0;padding:20px;border:1px solid #e4e9e9;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 9px 28px rgba(28,55,71,.05);transition:box-shadow .2s}.card:hover{box-shadow:0 14px 32px rgba(28,55,71,.085)}.grid>.card:last-child{grid-column:1/-1}.card h3{margin:0;color:#193d53;font-size:14px;font-weight:700}.sub{margin:3px 0 12px;color:#8997a0;font-size:10px}.chart{display:block;width:100%;height:auto;min-height:185px}.chart-note{margin-top:9px;padding:11px 13px;border:1px solid #e3eeeb;border-left:3px solid var(--teal);border-radius:0 12px 12px 0;background:linear-gradient(100deg,#f0f8f6,#f8faf9);color:#536c7b;font-size:11px;line-height:1.7}.chart-note:before{content:"KEY INSIGHT";display:block;margin-bottom:2px;color:#138b80;font:800 8px 'DM Sans',sans-serif;letter-spacing:.13em}
+.data{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px}.data th{background:#edf4f4;color:#31566a;font-size:10px}.data td{font-size:11px}.data tbody tr:nth-child(even) td{background:#fbfcfb}
+.empty{display:grid;justify-items:center;gap:8px;min-height:250px;padding:42px 20px;border:1px dashed #cfdddc;border-radius:23px;background:radial-gradient(ellipse at 50% 0,rgba(52,184,169,.1),transparent 45%),rgba(255,255,255,.78);color:#738794;text-align:center}.empty strong{color:#24475c;font-size:16px}.empty p{margin:0;font-size:12px}.empty-icon{width:62px;height:62px;display:grid;place-items:center;margin-bottom:3px;border-radius:21px;background:linear-gradient(140deg,#dbf5ef,#eff2ff);color:#168d86;font-size:25px;box-shadow:0 8px 20px rgba(26,114,123,.12)}
+.filters input,.filters select{min-height:40px;border:1px solid #dce6e9;border-radius:10px;background:#fff}button:focus-visible,input:focus-visible{outline:3px solid rgba(22,169,157,.22);outline-offset:2px}
+.foot{color:#81939d;font-size:10px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-visual{right:180px;width:220px}}
+@media(max-width:700px){.top{min-height:250px;align-items:flex-start;padding:27px 19px 25px;border-radius:0 0 24px 24px}.hero-copy{max-width:calc(100% - 50px)}.top h1{font-size:30px}.top p{max-width:310px;font-size:12px}.hero-meta{gap:7px;font-size:9px}.hero-visual{right:-46px;top:60%;width:176px;opacity:.42}.visual-label{display:none}.admin-open{position:absolute;top:18px;right:15px;padding:8px 10px;font-size:10px}.admin-icon{display:none}.wrap{margin:20px auto 38px;padding:0 13px}.panel.admin-panel{align-items:stretch;flex-direction:column;gap:12px;padding:18px}.admin-actions{display:grid;grid-template-columns:1fr}.auth{display:grid;grid-template-columns:1fr}.auth input{width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{min-height:112px;padding:14px 13px;border-radius:15px}.kpi small{font-size:9px}.kpi b{font-size:21px}.grid{grid-template-columns:1fr;gap:11px}.grid>.card:last-child{grid-column:auto}.card{padding:16px 14px;border-radius:16px}.chart{min-height:150px}.chart-note{font-size:10px}.heading{align-items:flex-start;flex-direction:column;margin-top:22px}}
+@media(max-width:370px){.top h1{font-size:25px}.hero-copy{max-width:100%}.hero-visual{opacity:.25}.kpis{grid-template-columns:1fr}.kpi{min-height:96px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Gestational Diabetes</h1><p>Dashboard · สรุปข้อมูลเพื่อการเรียนรู้</p></div><div id="mode">Standalone HTML · local preview</div></header>
+<header class="top">
+  <div class="hero-copy">
+    <div class="eyebrow">MATERNAL HEALTH · DATA STORY 2026</div>
+    <h1>เบาหวานขณะตั้งครรภ์</h1>
+    <p>ภาพรวมข้อมูลเพื่อการเรียนรู้และพัฒนาการดูแลคุณแม่และทารก</p>
+    <div class="hero-meta"><span id="liveStatus" class="live-pill loading"><i></i>กำลังเชื่อมต่อข้อมูล</span><span id="lastUpdated">ข้อมูลสรุปจาก Google Sheets</span></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 270 230" role="presentation">
+      <circle cx="137" cy="116" r="94" fill="rgba(255,255,255,.12)"/>
+      <circle cx="137" cy="116" r="75" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="3 7"/>
+      <circle cx="137" cy="116" r="58" fill="rgba(255,255,255,.11)"/>
+      <path d="M127 54c16 0 27 12 27 27 0 8-3 15-9 20 25 11 39 34 39 61v15h-91v-17c0-25 13-48 36-59-8-5-13-14-13-23 0-14 11-24 25-24z" fill="rgba(255,255,255,.92)"/>
+      <path d="M151 111c-15 4-25 16-25 31 0 14 11 25 25 25 14 0 24-11 24-25 0-14-9-25-24-31z" fill="#56C9C0"/>
+      <path d="M150 133c-6-8-17 0 0 14 17-14 6-22 0-14z" fill="#fff"/>
+      <circle cx="202" cy="57" r="14" fill="#FF9B8D"/><path d="M202 51c-4-5-10 1 0 9 10-8 4-14 0-9z" fill="#fff"/>
+      <circle cx="61" cy="150" r="10" fill="#FFD16A"/><circle cx="218" cy="164" r="7" fill="#91D8F4"/>
+      <path d="M29 192c24-13 39-13 56 0M188 35c9-9 20-12 33-10" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="visual-label"><span>CARE</span><b>INSIGHT</b></div>
+  </div>
+  <button id="adminOpen" class="admin-open" type="button" aria-expanded="false"><span class="admin-icon">↗</span>ผู้ดูแลระบบ</button>
+</header>
 <main class="wrap">
 <div class="note"><b>ข้อจำกัด:</b> ไฟล์ต้นทางระบุว่าเป็นข้อมูลสังเคราะห์ ไม่ใช่ผู้ป่วยจริง ไม่ใช่เกณฑ์วินิจฉัยหรือผลการวิจัย ใช้เพื่อฝึกวิเคราะห์เท่านั้น</div>
-<section class="panel"><div style="flex:1"><h2>นำเข้าข้อมูล Excel</h2><p id="hint">เลือกไฟล์ .xlsx เพื่อดู Dashboard ในเบราว์เซอร์ โหมด standalone จะไม่เชื่อม Google Sheets</p>
-<div id="auth" class="auth hidden"><label>ชื่อผู้ดูแล<input id="user" autocomplete="username" placeholder="ชื่อผู้ใช้"></label><label>รหัสผ่าน<input id="pass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน"></label><button id="login" class="btn secondary">เข้าสู่ระบบ</button></div><div id="status" class="status">รอเลือกไฟล์ Excel</div></div>
-<div><button id="choose" class="btn primary">เลือกไฟล์ Excel</button><button id="logout" class="btn secondary hidden">ออกจากระบบ</button><input id="file" type="file" accept=".xlsx" hidden></div></section>
-<div id="empty" class="empty"><b>ยังไม่มีข้อมูลแสดง</b>เลือกไฟล์ 39_เบาหวานขณะตั้งครรภ์.xlsx เพื่อเริ่มดู Dashboard</div>
+<section id="adminPanel" class="panel admin-panel hidden" aria-label="พื้นที่ผู้ดูแลระบบ">
+  <div class="admin-copy"><div class="admin-kicker">ADMIN ACCESS</div><h2>อัปเดตข้อมูล Dashboard</h2><p id="hint">เข้าสู่ระบบ admin เพื่อเลือกไฟล์ Excel และอัปเดตข้อมูลสรุปสาธารณะ</p>
+    <div id="auth" class="auth"><label>ชื่อผู้ดูแล<input id="user" autocomplete="username" placeholder="ชื่อผู้ใช้"></label><label>รหัสผ่าน<input id="pass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน"></label><button id="login" class="btn secondary" type="button">เข้าสู่ระบบ</button></div>
+    <div id="status" class="status">พร้อมเข้าสู่ระบบ</div>
+  </div>
+  <div class="admin-actions"><button id="choose" class="btn primary" type="button" disabled>เข้าสู่ระบบก่อนนำเข้า</button><button id="logout" class="btn secondary hidden" type="button">ออกจากระบบ</button><input id="file" type="file" accept=".xlsx" hidden></div>
+</section>
+<div id="empty" class="empty"><div class="empty-icon"><span>✦</span></div><strong>กำลังโหลด Dashboard</strong><p>กำลังดึงข้อมูลสรุปล่าสุดจาก Google Sheets</p></div>
 <div id="dash" class="hidden"><div class="heading"><h2>ภาพรวม</h2><span id="source"></span></div><div id="kpis" class="kpis"></div>
 <div class="heading"><h2>แนวโน้มและการดูแล</h2><span>มีคำอธิบายใต้กราฟทุกภาพ</span></div>
 <div class="grid">
@@ -31,7 +87,7 @@ button,input,select{font:inherit}.top{background:linear-gradient(115deg,#10283f,
 <article class="card"><h3>ภาวะแทรกซ้อนตามกระบวนการดูแล</h3><p class="sub">อัตราภายในแต่ละกลุ่ม</p><div id="care"></div><div id="careNote" class="chart-note"></div></article>
 <article class="card"><h3>สรุปรายเดือน</h3><div class="tablebox"><table id="monthTable" class="data"></table></div></article></div>
 <div class="heading"><h2>ระเบียนผู้ป่วย</h2><span id="count"></span></div><article class="card"><div class="filters"><label>เดือน <select id="monthFilter"><option value="">ทุกเดือน</option></select></label><label>ความรุนแรง <select id="sevFilter"><option value="">ทุกระดับ</option></select></label><input id="search" placeholder="ค้นหารหัสผู้ป่วย"></div><div class="tablebox"><table id="patientTable" class="data"></table></div></article></div>
-<div class="foot">ไฟล์ HTML เปิดดูข้อมูลในเครื่องได้ · การเชื่อม Google Sheets ใช้ผ่าน GAS Web App</div>
+<div class="foot">แสดงข้อมูลสรุปเท่านั้น · โทนสีได้รับแรงบันดาลใจจาก Pantone 2026 Cloud Dancer · <a href="https://www.pantone.com/color-of-the-year/2026" target="_blank" rel="noopener noreferrer">ที่มาของสี</a></div>
 </main>
 <script>
 (function(){
@@ -68,21 +124,93 @@ function makeModel(tabs){let map={};tabs.forEach(t=>map[t.name]=t);let ps=objs(m
  let ms=Object.values(months).sort((a,b)=>a.name.localeCompare(b.name));ms.forEach(m=>m.avg=m.days/m.n);let total=records.length,yes=records.filter(r=>r.ret==='ใช่').length,known=records.filter(r=>r.ret==='ใช่'||r.ret==='ไม่ใช่').length,comp=records.filter(r=>r.comp==='มี').length,complete=records.filter(r=>r.care==='ครบ').length;
  model={months:ms,severity:Object.keys(severity).map(k=>({name:k,n:severity[k]})),care:Object.values(care),k:{n:total,age:total?records.reduce((s,r)=>s+r.age,0)/total:0,comp:comp,compPct:total?comp*100/total:0,complete:complete,completePct:total?complete*100/total:0,days:total?records.reduce((s,r)=>s+r.days,0)/total:0,yes:yes,known:known,retPct:known?yes*100/known:0}};
 }
-function chart(id,data,key,label){if(!data.length)return;let W=720,H=205,L=38,B=38,plot=W-L-8,ph=H-B-12,max=Math.max(1,...data.map(x=>+x[key]||0)),gap=data.length>8?5:18,bw=Math.max(12,(plot-gap*(data.length-1))/data.length),s='<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+L+'" y1="'+(ph+12)+'" x2="'+W+'" y2="'+(ph+12)+'" stroke="#dce5ed"/>';data.forEach((x,i)=>{let val=+x[key]||0,h=Math.max(2,val/max*ph),xx=L+i*(bw+gap),yy=12+ph-h;s+='<rect x="'+xx+'" y="'+yy+'" width="'+bw+'" height="'+h+'" rx="4" fill="#168e87"/><text x="'+(xx+bw/2)+'" y="'+(yy-4)+'" text-anchor="middle" font-size="10" fill="#355168">'+(val%1?val.toFixed(1):val)+'</text><text x="'+(xx+bw/2)+'" y="'+(H-13)+'" text-anchor="middle" font-size="10" fill="#708193">'+esc(x[label])+'</text>';});$(id).innerHTML=s+'</svg>';}
+function chart(id,data,key,label){if(!data.length)return;let W=720,H=205,L=38,B=38,plot=W-L-8,ph=H-B-12,max=Math.max(1,...data.map(x=>+x[key]||0)),palette=['#16a99d','#438ee8','#f27e75','#8176dc','#edb74e'],gap=data.length>8?5:18,bw=Math.max(12,(plot-gap*(data.length-1))/data.length),s='<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+L+'" y1="'+(ph+12)+'" x2="'+W+'" y2="'+(ph+12)+'" stroke="#dce5ed"/>';data.forEach((x,i)=>{let val=+x[key]||0,h=Math.max(2,val/max*ph),xx=L+i*(bw+gap),yy=12+ph-h;s+='<rect x="'+xx+'" y="'+yy+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+palette[i%palette.length]+'"/><text x="'+(xx+bw/2)+'" y="'+(yy-4)+'" text-anchor="middle" font-size="10" fill="#355168">'+(val%1?val.toFixed(1):val)+'</text><text x="'+(xx+bw/2)+'" y="'+(H-13)+'" text-anchor="middle" font-size="10" fill="#708193">'+esc(x[label])+'</text>';});$(id).innerHTML=s+'</svg>';}
 function table(h,rows){return'<thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody>';}
 function draw(){
- if(!model)return;$('empty').classList.add('hidden');$('dash').classList.remove('hidden');$('source').textContent=window.fileName+' · '+model.k.n.toLocaleString()+' ระเบียน';let k=model.k,minor=model.severity.find(x=>x.name==='น้อย')||{n:0};
- $('kpis').innerHTML=[['ผู้ป่วยจำลอง',k.n.toLocaleString(),'ราย'],['อายุเฉลี่ย',k.age.toFixed(2),'ปี'],['ระดับรุนแรงน้อย',minor.n.toLocaleString(),'ราย'],['ภาวะแทรกซ้อน',k.comp.toLocaleString(),k.compPct.toFixed(2)+'%'],['กระบวนการดูแลครบ',k.complete.toLocaleString(),k.completePct.toFixed(2)+'%'],['กลับมาภายใน 30 วัน',k.yes.toLocaleString(),k.retPct.toFixed(2)+'% ของผู้มีข้อมูล']].map(a=>'<div class="kpi"><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b><em>'+esc(a[2])+'</em></div>').join('');
- chart('months',model.months,'n','name');chart('severity',model.severity,'n','name');let cr=model.care.map(x=>({name:x.name,rate:x.n?100*x.comp/x.n:0}));chart('care',cr,'rate','name');
- let hi=model.months.reduce((a,b)=>b.n>a.n?b:a,model.months[0]),lo=model.months.reduce((a,b)=>b.n<a.n?b:a,model.months[0]);$('monthNote').textContent='จำนวนสูงสุด '+(hi?hi.name+' '+hi.n+' ราย':'—')+'; ต่ำสุด '+(lo?lo.name+' '+lo.n+' ราย':'—')+'.';let top=model.severity.slice().sort((a,b)=>b.n-a.n)[0];$('severityNote').textContent='กลุ่มมากที่สุด '+(top?top.name+' '+top.n+' ราย ('+(100*top.n/k.n).toFixed(2)+'%)':'—')+'. ระดับนี้เป็นค่าจำลอง.';let cc=cr.slice().sort((a,b)=>b.rate-a.rate)[0];$('careNote').textContent='อัตราสูงสุดอยู่ในกลุ่ม '+(cc?cc.name+' '+cc.rate.toFixed(2)+'%':'—')+'. เป็นการเปรียบเทียบเชิงพรรณนา ไม่แสดงเหตุและผล.';
- $('monthTable').innerHTML=table(['เดือน','จำนวน','ภาวะแทรกซ้อน','ดูแลไม่ครบ','ส่งต่อ','เสียชีวิต','เฉลี่ยวัน'],model.months.map(m=>[m.name,m.n,m.comp,m.inc,m.ref,m.death,m.avg.toFixed(2)]));
- let mf=$('monthFilter'),sf=$('sevFilter'),m0=mf.value,s0=sf.value;mf.innerHTML='<option value="">ทุกเดือน</option>'+model.months.map(m=>'<option>'+esc(m.name)+'</option>').join('');sf.innerHTML='<option value="">ทุกระดับ</option>'+model.severity.map(x=>'<option>'+esc(x.name)+'</option>').join('');mf.value=m0;sf.value=s0;drawPatients();
-}
-function drawPatients(){if(!model)return;let m=$('monthFilter').value,s=$('sevFilter').value,q=$('search').value.trim().toLowerCase(),arr=records.filter(r=>(!m||r.month===m)&&(!s||r.sev===s)&&(!q||r.id.toLowerCase().includes(q)));$('count').textContent='แสดง '+Math.min(arr.length,100)+' จาก '+arr.length.toLocaleString()+' รายการ';$('patientTable').innerHTML=table(['รหัสผู้ป่วย','อายุ','วันที่รับบริการ','ความรุนแรง','FPG','HbA1c','ภาวะแทรกซ้อน','ผลลัพธ์'],arr.slice(0,100).map(r=>[r.id,r.age,r.date,r.sev,r.fpg,r.hba,r.comp,r.outcome]));}
-function base64(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file);});}
+ if(!model)return;
+ $('empty').classList.add('hidden');$('dash').classList.remove('hidden');
+ $('source').textContent=(window.fileName||'Google Sheets')+' · '+model.k.n.toLocaleString()+' รายการ';
+ let k=model.k,top=model.severity.slice().sort((a,b)=>b.n-a.n)[0];
+ $('kpis').innerHTML=[
+  ['ข้อมูลที่สรุป',k.n.toLocaleString(),'ระเบียน'],
+  ['อายุเฉลี่ย',k.age.toFixed(1),'ปี'],
+  ['มีภาวะแทรกซ้อน',k.comp.toLocaleString(),k.compPct.toFixed(1)+'% ของทั้งหมด'],
+  ['กระบวนการดูแลครบ',k.completePct.toFixed(1)+'%','ของข้อมูลทั้งหมด'],
+  ['กลับมาติดตามใน 30 วัน',k.retPct.toFixed(1)+'%','ของผู้มีข้อมูลติดตาม'],
+  ['กลุ่มที่พบบ่อยที่สุด',top?top.name:'—',top?top.n.toLocaleString()+' ระเบียน':'ไม่มีข้อมูล']
+ ].map(a=>'<div class="kpi"><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b><em>'+esc(a[2])+'</em></div>').join('');
+ chart('months',model.months,'n','name');
+ chart('severity',model.severity,'n','name');
+ let cr=model.care.map(x=>({name:x.name,rate:x.n?100*x.comp/x.n:0}));
+ chart('care',cr,'rate','name');
+ let hi=model.months.reduce((a,b)=>b.n>a.n?b:a,model.months[0]),lo=model.months.reduce((a,b)=>b.n<a.n?b:a,model.months[0]);
+ $('monthNote').textContent='เดือนที่มีจำนวนสูงสุด: '+(hi?hi.name+' ('+hi.n+' ราย)':'ไม่มีข้อมูล')+' · ต่ำสุด: '+(lo?lo.name+' ('+lo.n+' ราย)':'ไม่มีข้อมูล')+'.';
+ let topSeverity=model.severity.slice().sort((a,b)=>b.n-a.n)[0];
+ $('severityNote').textContent='กลุ่มที่พบมากที่สุด: '+(topSeverity?topSeverity.name+' · '+topSeverity.n.toLocaleString()+' ราย ('+(k.n?100*topSeverity.n/k.n:0).toFixed(1)+'%)':'ไม่มีข้อมูล')+'.';
+ let topCare=cr.slice().sort((a,b)=>b.rate-a.rate)[0];
+ $('careNote').textContent='อัตราภาวะแทรกซ้อนสูงสุดอยู่ในกลุ่ม '+(topCare?topCare.name+' ('+topCare.rate.toFixed(1)+'%)':'ไม่มีข้อมูล')+'. ใช้เพื่อดูภาพรวมเชิงพรรณนาเท่านั้น.';
+ $('monthTable').innerHTML=table(['เดือน','จำนวน','ภาวะแทรกซ้อน','ดูแลไม่ครบ','ส่งต่อ','เสียชีวิต','เฉลี่ยวัน'],model.months.map(m=>[m.name,m.n,m.comp,m.inc,m.ref,m.death,m.avg.toFixed(1)]));
+}function base64(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file);});}
 async function load(file){if(!file)return;if(GAS&&!token){status('กรุณาเข้าสู่ระบบผู้ดูแลก่อนนำเข้า','error');return;}status('กำลังอ่านไฟล์…','busy');try{let tabs=await readXlsx(file);window.fileName=file.name;makeModel(tabs);draw();if(!GAS){status('แสดงผลในเบราว์เซอร์แล้ว · ยังไม่เชื่อม Google Sheets','good');return;}status('กำลังอัปเดต Google Sheet…','busy');let b=await base64(file);google.script.run.withSuccessHandler(r=>{ $('status').innerHTML='นำเข้าสำเร็จ · <a target="_blank" rel="noopener" href="'+esc(r.url)+'">เปิด Google Sheet</a> · '+r.recordCount+' ราย';$('status').className='status good';}).withFailureHandler(e=>status('แสดง Dashboard แล้ว แต่บันทึกไม่สำเร็จ: '+(e.message||e),'error')).importWorkbook(token,file.name,b);}catch(e){status(e.message||String(e),'error');}}
-$('choose').onclick=()=>{if(!GAS||token)$('file').click();};$('file').onchange=e=>{load(e.target.files[0]);e.target.value='';};$('monthFilter').onchange=drawPatients;$('sevFilter').onchange=drawPatients;$('search').oninput=drawPatients;
-if(GAS){$('mode').textContent='Google Apps Script Web App';$('auth').classList.remove('hidden');$('hint').textContent='เข้าสู่ระบบผู้ดูแลก่อนเลือกไฟล์ ระบบจะเชื่อมโยงข้อมูลไปยัง Google Sheets.';$('choose').disabled=true;$('choose').textContent='เข้าสู่ระบบก่อนนำเข้า';$('login').onclick=()=>{let u=$('user').value,p=$('pass').value;if(!u||!p){status('กรอกชื่อผู้ใช้และรหัสผ่าน','error');return;}status('กำลังตรวจสอบ…','busy');google.script.run.withSuccessHandler(r=>{if(!r.ok){status(r.message,'error');return;}token=r.token;$('pass').value='';$('auth').classList.add('hidden');$('logout').classList.remove('hidden');$('choose').disabled=false;$('choose').textContent='เลือกไฟล์และนำเข้า';$('hint').textContent='เลือก .xlsx เพื่อแสดงผลและอัปเดต Google Sheet';status('เข้าสู่ระบบแล้ว','good');}).withFailureHandler(e=>status(e.message||e,'error')).loginAdmin(u,p);};$('logout').onclick=()=>{google.script.run.logoutAdmin(token);token=null;$('auth').classList.remove('hidden');$('logout').classList.add('hidden');$('choose').disabled=true;$('choose').textContent='เข้าสู่ระบบก่อนนำเข้า';status('ออกจากระบบแล้ว','');};}
-})();
+function setLiveStatus(message,state){const el=$('liveStatus');el.textContent=message;el.className='live-pill '+(state||'');}
+let publicLoading=false;
+function loadPublicDashboard(silent){
+ if(!GAS||publicLoading)return;
+ publicLoading=true;
+ if(!silent&&!model)setLiveStatus('กำลังโหลดข้อมูลล่าสุด','loading');
+ google.script.run.withSuccessHandler(r=>{
+  publicLoading=false;
+  if(!r||!r.ok){setLiveStatus('โหลดข้อมูลไม่สำเร็จ','error');return;}
+  if(!r.hasData){setLiveStatus('รอการนำเข้าข้อมูล','loading');return;}
+  model=r.model;window.fileName=r.source||'Google Sheets';draw();
+  $('lastUpdated').textContent=r.updatedAt?'อัปเดตล่าสุด '+r.updatedAt:'ข้อมูลล่าสุดจาก Google Sheets';
+  setLiveStatus('LIVE · รีเฟรชทุก 30 วินาที','good');
+ }).withFailureHandler(e=>{publicLoading=false;setLiveStatus('เชื่อมต่อข้อมูลไม่ได้','error');if(!model)$('empty').querySelector('p').textContent=e.message||'โปรดลองโหลดหน้าใหม่';}).getPublicDashboardData();
+}
+$('adminOpen').onclick=()=>{const panel=$('adminPanel'),open=panel.classList.contains('hidden');panel.classList.toggle('hidden');$('adminOpen').setAttribute('aria-expanded',String(open));};
+$('choose').onclick=()=>{if(!GAS||token)$('file').click();};
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value='';};
+async function load(file){
+ if(!file)return;
+ if(GAS&&!token){status('กรุณาเข้าสู่ระบบผู้ดูแลก่อนนำเข้า','error');return;}
+ status('กำลังอ่านไฟล์…','busy');
+ try{
+  let tabs=await readXlsx(file);window.fileName=file.name;makeModel(tabs);draw();
+  if(!GAS){status('แสดงตัวอย่างในเบราว์เซอร์แล้ว','good');return;}
+  status('กำลังอัปเดตข้อมูล Google Sheets…','busy');
+  let b=await base64(file);
+  google.script.run.withSuccessHandler(r=>{
+   $('status').innerHTML='อัปเดตสำเร็จ · <a target="_blank" rel="noopener" href="'+esc(r.url)+'">เปิด Google Sheet</a> · '+r.recordCount.toLocaleString()+' รายการ';
+   $('status').className='status good';loadPublicDashboard(false);
+  }).withFailureHandler(e=>status('แสดงตัวอย่างแล้ว แต่บันทึกไม่สำเร็จ: '+(e.message||e),'error')).importWorkbook(token,file.name,b);
+ }catch(e){status(e.message||String(e),'error');}
+}
+if(GAS){
+ $('adminPanel').classList.add('hidden');$('choose').disabled=true;
+ $('choose').textContent='เข้าสู่ระบบก่อนนำเข้า';$('hint').textContent='เข้าสู่ระบบ admin เพื่อเลือกไฟล์ Excel และอัปเดตข้อมูลสรุปสาธารณะ';
+ $('login').onclick=()=>{
+  let u=$('user').value,p=$('pass').value;
+  if(!u||!p){status('กรอกชื่อผู้ใช้และรหัสผ่าน','error');return;}
+  status('กำลังตรวจสอบสิทธิ์…','busy');
+  google.script.run.withSuccessHandler(r=>{
+   if(!r.ok){status(r.message,'error');return;}
+   token=r.token;$('pass').value='';$('auth').classList.add('hidden');$('logout').classList.remove('hidden');
+   $('choose').disabled=false;$('choose').textContent='เลือกไฟล์และนำเข้า';$('hint').textContent='ไฟล์ที่นำเข้าจะอัปเดตข้อมูลสรุปสำหรับผู้เข้าชม Dashboard';
+   status('เข้าสู่ระบบผู้ดูแลแล้ว','good');
+  }).withFailureHandler(e=>status(e.message||e,'error')).loginAdmin(u,p);
+ };
+ $('logout').onclick=()=>{
+  const t=token;token=null;google.script.run.logoutAdmin(t);
+  $('auth').classList.remove('hidden');$('logout').classList.add('hidden');$('choose').disabled=true;
+  $('choose').textContent='เข้าสู่ระบบก่อนนำเข้า';status('ออกจากระบบแล้ว','');
+ };
+ document.querySelector('#count').parentElement.remove();
+ document.querySelector('#patientTable').closest('article').remove();
+ loadPublicDashboard(false);window.setInterval(()=>loadPublicDashboard(true),30000);
+}else{
+ $('adminOpen').classList.add('hidden');$('adminPanel').classList.remove('hidden');
+ $('auth').classList.add('hidden');$('choose').disabled=false;$('choose').textContent='เลือกไฟล์ Excel';
+ $('hint').textContent='เลือกไฟล์ .xlsx เพื่อดูตัวอย่างในเบราว์เซอร์';$('status').textContent='โหมดตัวอย่างในเครื่อง · ไม่เชื่อม Google Sheets';
+}
 </script>
 </body></html>
