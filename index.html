@@ -93,7 +93,7 @@ body{margin:0;background:radial-gradient(ellipse at 8% 9%,rgba(91,197,190,.11),t
 (function(){
 'use strict';
 const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PNS='http://schemas.openxmlformats.org/package/2006/relationships';
-const GAS=!!(window.google&&google.script&&google.script.run),$=id=>document.getElementById(id);let token=null,records=[],model=null;
+const GAS=!!(window.google&&google.script&&google.script.run),$=id=>document.getElementById(id);const PUBLIC_API_URL='https://script.google.com/macros/s/AKfycbwAWih_jDbi3tbpjSn88GvJYT_ejFKMUFwewFncYD6mZLNzjdlA0EXxCvlCtGBWobxx/exec';let token=null,records=[],model=null;
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function status(s,k){$('status').textContent=s;$('status').className='status '+(k||'');}
 function kids(e,n,ns){return Array.from(e.children).filter(x=>x.localName===n&&x.namespaceURI===ns);}
@@ -152,7 +152,28 @@ function draw(){
  $('monthTable').innerHTML=table(['เดือน','จำนวน','ภาวะแทรกซ้อน','ดูแลไม่ครบ','ส่งต่อ','เสียชีวิต','เฉลี่ยวัน'],model.months.map(m=>[m.name,m.n,m.comp,m.inc,m.ref,m.death,m.avg.toFixed(1)]));
 }function base64(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file);});}
 async function load(file){if(!file)return;if(GAS&&!token){status('กรุณาเข้าสู่ระบบผู้ดูแลก่อนนำเข้า','error');return;}status('กำลังอ่านไฟล์…','busy');try{let tabs=await readXlsx(file);window.fileName=file.name;makeModel(tabs);draw();if(!GAS){status('แสดงผลในเบราว์เซอร์แล้ว · ยังไม่เชื่อม Google Sheets','good');return;}status('กำลังอัปเดต Google Sheet…','busy');let b=await base64(file);google.script.run.withSuccessHandler(r=>{ $('status').innerHTML='นำเข้าสำเร็จ · <a target="_blank" rel="noopener" href="'+esc(r.url)+'">เปิด Google Sheet</a> · '+r.recordCount+' ราย';$('status').className='status good';}).withFailureHandler(e=>status('แสดง Dashboard แล้ว แต่บันทึกไม่สำเร็จ: '+(e.message||e),'error')).importWorkbook(token,file.name,b);}catch(e){status(e.message||String(e),'error');}}
-function setLiveStatus(message,state){const el=$('liveStatus');el.textContent=message;el.className='live-pill '+(state||'');}
+function loadGitHubDashboard(silent){
+ if(publicLoading)return;
+ publicLoading=true;
+ if(!silent&&!model)setLiveStatus('กำลังโหลดข้อมูลล่าสุด','loading');
+ const callback='__gd_'+Date.now()+'_'+Math.floor(Math.random()*1000000000);
+ const script=document.createElement('script');
+ let finished=false;
+ const timer=window.setTimeout(()=>fail('หมดเวลารอข้อมูลจาก Apps Script'),25000);
+ function cleanup(){if(finished)return;finished=true;window.clearTimeout(timer);delete window[callback];script.remove();publicLoading=false;}
+ function fail(message){cleanup();setLiveStatus(message,'error');}
+ window[callback]=r=>{
+  cleanup();
+  if(!r||!r.ok){setLiveStatus('รับข้อมูล Dashboard ไม่สำเร็จ','error');return;}
+  if(!r.hasData){setLiveStatus('รอผู้ดูแลนำเข้าข้อมูล','loading');return;}
+  model=r.model;window.fileName=r.source||'Google Sheets';draw();
+  $('lastUpdated').textContent=r.updatedAt?'อัปเดตล่าสุด '+r.updatedAt:'ข้อมูลล่าสุดจาก Google Sheets';
+  setLiveStatus('LIVE · รีเฟรชทุก 30 วินาที','good');
+ };
+ script.onerror=()=>fail('เชื่อมต่อ Apps Script ไม่สำเร็จ');
+ script.src=PUBLIC_API_URL+'?api=dashboard&callback='+encodeURIComponent(callback)+'&t='+Date.now();
+ document.head.appendChild(script);
+}function setLiveStatus(message,state){const el=$('liveStatus');el.textContent=message;el.className='live-pill '+(state||'');}
 let publicLoading=false;
 function loadPublicDashboard(silent){
  if(!GAS||publicLoading)return;
@@ -208,9 +229,11 @@ if(GAS){
  document.querySelector('#patientTable').closest('article').remove();
  loadPublicDashboard(false);window.setInterval(()=>loadPublicDashboard(true),30000);
 }else{
- $('adminOpen').classList.add('hidden');$('adminPanel').classList.remove('hidden');
- $('auth').classList.add('hidden');$('choose').disabled=false;$('choose').textContent='เลือกไฟล์ Excel';
- $('hint').textContent='เลือกไฟล์ .xlsx เพื่อดูตัวอย่างในเบราว์เซอร์';$('status').textContent='โหมดตัวอย่างในเครื่อง · ไม่เชื่อม Google Sheets';
+ $('adminOpen').classList.add('hidden');$('adminPanel').classList.add('hidden');
+ document.querySelector('#count').parentElement.remove();
+ document.querySelector('#patientTable').closest('article').remove();
+ loadGitHubDashboard(false);window.setInterval(()=>loadGitHubDashboard(true),30000);
 }
 })();
 </script>
+</body></html>
